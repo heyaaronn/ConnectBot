@@ -42,11 +42,10 @@ from discord.ext import commands
 #
 # These are examples — replace them with whatever you actually want.
 TAG_ROLES = {
-    "minecraft":  "Minecraft",
-    "events":     "Events",
-    "announcements": "Announcements",
-    "gaming":     "Gaming",
-    "study":      "Study Group",
+    "changelog":  "Changelog",
+    "featurevote":     "Feature Vote",
+    "lilypadpress": "Lily Pad Press",
+    "communityevents":     "Community Events",
 }
 # ───────────────────────────────────────────────────────────────────────────────
 
