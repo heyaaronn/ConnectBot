@@ -2,7 +2,7 @@ import discord
 from discord.ext import commands
 import os
 
-# ── Configuration ──────────────────────────────────────────────────────────────
+# ── Configuration ──────────────────────────────────────────────────────────[...]
 TOKEN = os.getenv("DISCORD_TOKEN")  # Set this in your environment or .env file
 
 # Maps command name → role name (role must already exist in your Discord server)
@@ -28,7 +28,7 @@ ROLE_COMMANDS = {
 # The set of role names considered "claimed" roles
 CLAIMED_ROLE_NAMES = set(ROLE_COMMANDS.values())
 
-# ── Bot setup ──────────────────────────────────────────────────────────────────
+# ── Bot setup ───────────────────────────────────────────────────────────[...]
 intents = discord.Intents.default()
 intents.message_content = True
 intents.members = True
@@ -97,7 +97,7 @@ for cmd_name, role_name in ROLE_COMMANDS.items():
     bot.command(name=cmd_name)(make_command(role_name))
 
 
-# ── Events ─────────────────────────────────────────────────────────────────────
+# ── Events ─────────────────────────────────────────────────────────────[...]
 @bot.event
 async def on_ready():
     print(f"✅ Logged in as {bot.user} (ID: {bot.user.id})")
@@ -111,18 +111,16 @@ async def on_command_error(ctx, error):
     raise error
 
 
-# ── Load extensions ────────────────────────────────────────────────────────────
+# ── Load the suggestions feature ───────────────────────────────────────────────
 @bot.event
 async def setup_hook():
-    for extension in ("suggestions", "tagroles"):
-        try:
-            await bot.load_extension(extension)
-            print(f"✅ Loaded extension: {extension}")
-        except Exception as e:
-            print(f"⚠️ Could not load extension '{extension}': {e}")
+    try:
+        await bot.load_extension("suggestions")
+    except Exception as e:
+        print(f"⚠️ Could not load suggestions extension: {e}")
 
 
-# ── Run ────────────────────────────────────────────────────────────────────────
+# ── Run ────────────────────────────────────────────────────────────[...]
 if __name__ == "__main__":
     if not TOKEN:
         raise ValueError("DISCORD_TOKEN environment variable is not set.")
