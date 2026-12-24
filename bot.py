@@ -114,10 +114,11 @@ async def on_command_error(ctx, error):
 # ── Load the suggestions feature ───────────────────────────────────────────────
 @bot.event
 async def setup_hook():
-    try:
-        await bot.load_extension("suggestions")
-    except Exception as e:
-        print(f"⚠️ Could not load suggestions extension: {e}")
+    for extension in ("suggestions", "tagroles", "channelguard"):
+        try:
+            await bot.load_extension("suggestions")
+        except Exception as e:
+            print(f"⚠️ Could not load suggestions extension: {e}")
 
 
 # ── Run ────────────────────────────────────────────────────────────[...]
