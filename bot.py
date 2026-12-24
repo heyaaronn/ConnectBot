@@ -114,7 +114,7 @@ async def on_command_error(ctx, error):
 # ── Load extensions ────────────────────────────────────────────────────────────
 @bot.event
 async def setup_hook():
-    for extension in ("suggestions", "tagroles", "channelguard"):
+    for extension in ("suggestions", "tagroles", "channelguard(1)"):
         try:
             await bot.load_extension(extension)   # ← uses the variable, no quotes
             print(f"✅ Loaded extension: {extension}")
